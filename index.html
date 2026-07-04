@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pawtique | 宠物陪伴落地页</title>
+    <meta
+      name="description"
+      content="Pawtique 帮你找到适合生活节奏的毛孩子伙伴，提供匹配咨询、健康档案和到家陪伴方案。"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23201A17'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='54' font-family='Arial,sans-serif' fill='white'%3EP%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              sand: "#F7F0E8",
+              ink: "#201A17",
+              coral: "#F68B61",
+              mint: "#9ED9C7",
+              pine: "#265C4B",
+              butter: "#F6C96A",
+            },
+            fontFamily: {
+              sans: ["Manrope", "sans-serif"],
+              display: ["Fraunces", "serif"],
+            },
+            boxShadow: {
+              soft: "0 24px 80px rgba(31, 24, 20, 0.14)",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+              drift: {
+                "0%, 100%": { transform: "translateX(0px)" },
+                "50%": { transform: "translateX(10px)" },
+              },
+            },
+            animation: {
+              float: "float 6s ease-in-out infinite",
+              drift: "drift 10s ease-in-out infinite",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background:
+          radial-gradient(circle at top left, rgba(246, 139, 97, 0.2), transparent 26%),
+          radial-gradient(circle at bottom right, rgba(158, 217, 199, 0.24), transparent 24%),
+          #f7f0e8;
+      }
+
+      .mesh {
+        background-image:
+          linear-gradient(rgba(32, 26, 23, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(32, 26, 23, 0.04) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+    </style>
+  </head>
+  <body class="font-sans text-ink antialiased">
+    <div class="fixed inset-x-0 top-0 -z-10 h-[32rem] bg-gradient-to-b from-white/70 to-transparent"></div>
+    <div class="fixed left-[-4rem] top-24 -z-10 h-36 w-36 rounded-full bg-coral/20 blur-3xl"></div>
+    <div class="fixed right-0 top-64 -z-10 h-48 w-48 rounded-full bg-mint/25 blur-3xl"></div>
+
+    <header class="px-6 pt-6 lg:px-10">
+      <div class="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-ink/10 bg-white/80 px-5 py-4 shadow-lg shadow-coral/5 backdrop-blur">
+        <a href="#top" class="flex items-center gap-3">
+          <span class="grid h-11 w-11 place-items-center rounded-full bg-ink text-lg font-bold text-white">P</span>
+          <div>
+            <p class="font-display text-xl leading-none text-ink">Pawtique</p>
+            <p class="text-xs uppercase tracking-[0.28em] text-ink/50">Pet Companion Club</p>
+          </div>
+        </a>
+
+        <nav class="hidden items-center gap-8 text-sm font-semibold text-ink/70 md:flex">
+          <a href="#features" class="transition hover:text-ink">服务亮点</a>
+          <a href="#pets" class="transition hover:text-ink">明星毛孩子</a>
+          <a href="#stories" class="transition hover:text-ink">用户口碑</a>
+          <a href="#contact" class="transition hover:text-ink">预约咨询</a>
+        </nav>
+
+        <div class="hidden items-center gap-3 md:flex">
+          <a
+            href="#contact"
+            class="rounded-full border border-ink/10 px-5 py-3 text-sm font-semibold text-ink transition hover:border-ink/20 hover:bg-ink/5"
+          >
+            获取顾问建议
+          </a>
+          <a
+            href="#pets"
+            class="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition hover:bg-pine"
+          >
+            看看今日推荐
+          </a>
+        </div>
+
+        <button
+          id="menu-button"
+          type="button"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-white text-ink md:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="切换导航菜单"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="mx-auto mt-3 hidden max-w-7xl rounded-[2rem] border border-ink/10 bg-white p-4 shadow-soft md:hidden">
+        <nav class="flex flex-col gap-2 text-sm font-semibold text-ink/75">
+          <a href="#features" class="rounded-2xl px-4 py-3 transition hover:bg-sand">服务亮点</a>
+          <a href="#pets" class="rounded-2xl px-4 py-3 transition hover:bg-sand">明星毛孩子</a>
+          <a href="#stories" class="rounded-2xl px-4 py-3 transition hover:bg-sand">用户口碑</a>
+          <a href="#contact" class="rounded-2xl px-4 py-3 transition hover:bg-sand">预约咨询</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="px-6 pb-20 pt-10 lg:px-10 lg:pb-28 lg:pt-14">
+        <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+          <div>
+            <div class="inline-flex items-center gap-3 rounded-full border border-coral/20 bg-white px-4 py-2 text-sm font-semibold text-coral shadow-lg shadow-coral/5">
+              <span class="h-2.5 w-2.5 rounded-full bg-coral"></span>
+              本周新开放 18 只性格评估完成的毛孩子
+            </div>
+            <h1 class="mt-8 max-w-3xl font-display text-5xl leading-[0.95] text-ink sm:text-6xl lg:text-7xl">
+              把理想中的
+              <span class="text-coral">宠物陪伴</span>
+              生活，搬进你的日常。
+            </h1>
+            <p class="mt-6 max-w-2xl text-lg leading-8 text-ink/70 sm:text-xl">
+              Pawtique 为忙碌却热爱宠物的城市家庭，提供从性格匹配、健康档案到到家熟悉计划的一站式陪伴方案，让第一次养宠也能从容开始。
+            </p>
+
+            <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center rounded-full bg-ink px-6 py-4 text-base font-bold text-white transition hover:bg-pine"
+              >
+                立即预约 15 分钟顾问咨询
+              </a>
+              <a
+                href="#features"
+                class="inline-flex items-center justify-center rounded-full border border-ink/10 bg-white px-6 py-4 text-base font-bold text-ink transition hover:border-ink/20 hover:bg-ink/5"
+              >
+                先了解服务流程
+              </a>
+            </div>
+
+            <div class="mt-10 grid gap-4 sm:grid-cols-3">
+              <div class="rounded-[1.8rem] border border-ink/10 bg-white p-5 shadow-lg shadow-coral/5">
+                <p class="text-3xl font-extrabold text-ink">96%</p>
+                <p class="mt-2 text-sm leading-6 text-ink/65">顾问匹配后 30 天内，家庭满意度保持在高分区间。</p>
+              </div>
+              <div class="rounded-[1.8rem] border border-ink/10 bg-white p-5 shadow-lg shadow-coral/5">
+                <p class="text-3xl font-extrabold text-ink">72h</p>
+                <p class="mt-2 text-sm leading-6 text-ink/65">从咨询到拿到第一版宠物候选卡片，最快只需三天。</p>
+              </div>
+              <div class="rounded-[1.8rem] border border-ink/10 bg-white p-5 shadow-lg shadow-coral/5">
+                <p class="text-3xl font-extrabold text-ink">1v1</p>
+                <p class="mt-2 text-sm leading-6 text-ink/65">专属陪伴顾问持续跟进前 30 天的喂养、适应与互动节奏。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="absolute -left-8 top-8 hidden h-24 w-24 rounded-full bg-butter/60 blur-2xl sm:block"></div>
+            <div class="absolute -right-6 bottom-6 h-20 w-20 rounded-full bg-coral/30 blur-2xl"></div>
+            <div class="relative overflow-hidden rounded-[2.5rem] border border-white/70 bg-white p-4 shadow-soft">
+              <div class="mesh absolute inset-0 opacity-40"></div>
+              <div class="relative grid gap-4">
+                <div class="grid gap-4 sm:grid-cols-[1.2fr_0.8fr]">
+                  <article class="overflow-hidden rounded-[2rem] bg-ink text-white">
+                    <img
+                      src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1200&q=80"
+                      alt="戴项圈的小狗趴在沙发上"
+                      class="h-72 w-full object-cover"
+                    />
+                    <div class="space-y-3 p-6">
+                      <div class="flex items-center justify-between text-sm text-white/70">
+                        <span>本周热门陪伴伙伴</span>
+                        <span>适配公寓生活</span>
+                      </div>
+                      <div>
+                        <h2 class="font-display text-3xl">Milo</h2>
+                        <p class="mt-2 text-sm leading-6 text-white/75">温柔、亲人、熟悉室内互动，适合第一次养宠的双人家庭。</p>
+                      </div>
+                    </div>
+                  </article>
+
+                  <div class="space-y-4">
+                    <article class="animate-float rounded-[2rem] border border-ink/10 bg-sand p-5">
+                      <div class="flex items-center justify-between">
+                        <p class="text-sm font-bold uppercase tracking-[0.24em] text-ink/45">今日顾问建议</p>
+                        <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-coral">已更新</span>
+                      </div>
+                      <p class="mt-4 font-display text-3xl leading-tight text-ink">先聊你的作息，再选最适合陪你的毛孩子。</p>
+                    </article>
+                    <article class="overflow-hidden rounded-[2rem] bg-pine text-white">
+                      <img
+                        src="https://images.unsplash.com/photo-1511044568932-338cba0ad803?auto=format&fit=crop&w=900&q=80"
+                        alt="一只猫咪坐在窗边"
+                        class="h-44 w-full object-cover"
+                      />
+                      <div class="p-5">
+                        <p class="text-sm font-semibold text-white/80">健康档案已整合疫苗、驱虫、饮食偏好与适应提醒。</p>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-3">
+                  <div class="rounded-[1.8rem] bg-white p-5">
+                    <p class="text-sm font-bold uppercase tracking-[0.24em] text-ink/45">体验承诺</p>
+                    <p class="mt-3 text-lg font-bold text-ink">到家 7 天熟悉计划</p>
+                  </div>
+                  <div class="rounded-[1.8rem] bg-white p-5">
+                    <p class="text-sm font-bold uppercase tracking-[0.24em] text-ink/45">推荐方式</p>
+                    <p class="mt-3 text-lg font-bold text-ink">性格匹配 + 环境评估</p>
+                  </div>
+                  <div class="rounded-[1.8rem] bg-white p-5">
+                    <p class="text-sm font-bold uppercase tracking-[0.24em] text-ink/45">服务城市</p>
+                    <p class="mt-3 text-lg font-bold text-ink">上海 / 杭州 / 深圳</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="px-6 py-20 lg:px-10">
+        <div class="mx-auto max-w-7xl">
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div class="max-w-2xl">
+              <p class="text-sm font-extrabold uppercase tracking-[0.32em] text-coral">Service Design</p>
+              <h2 class="mt-4 font-display text-4xl text-ink sm:text-5xl">不是“挑宠物”，而是为你的生活方式设计一段长期陪伴。</h2>
+            </div>
+            <p class="max-w-xl text-base leading-7 text-ink/70">
+              每一只入选推荐清单的毛孩子，都已经完成基础健康评估、社交适应观察和家庭场景标签，减少冲动决定后的养宠落差。
+            </p>
+          </div>
+
+          <div class="mt-12 grid gap-5 lg:grid-cols-4">
+            <article class="rounded-[2rem] border border-ink/10 bg-white p-6 shadow-lg shadow-coral/5">
+              <div class="inline-flex rounded-2xl bg-coral/10 p-3 text-coral">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v18M3 12h18" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold text-ink">性格匹配顾问</h3>
+              <p class="mt-3 text-sm leading-7 text-ink/65">先了解家庭成员、作息、空间与互动偏好，再输出个性匹配建议，而不是按品种生搬硬套。</p>
+            </article>
+            <article class="rounded-[2rem] border border-ink/10 bg-white p-6 shadow-lg shadow-coral/5">
+              <div class="inline-flex rounded-2xl bg-mint/20 p-3 text-pine">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 12h16M4 6h16M4 18h10" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold text-ink">数字健康档案</h3>
+              <p class="mt-3 text-sm leading-7 text-ink/65">喂养建议、疫苗记录、驱虫节奏、敏感提示和适应提醒都在同一份档案里清晰呈现。</p>
+            </article>
+            <article class="rounded-[2rem] border border-ink/10 bg-white p-6 shadow-lg shadow-coral/5">
+              <div class="inline-flex rounded-2xl bg-butter/30 p-3 text-ink">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12l5 5L20 7" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold text-ink">到家熟悉计划</h3>
+              <p class="mt-3 text-sm leading-7 text-ink/65">前 7 天提供作息、玩具、边界建立和互动节奏建议，让初次磨合更稳定。</p>
+            </article>
+            <article class="rounded-[2rem] border border-ink/10 bg-white p-6 shadow-lg shadow-coral/5">
+              <div class="inline-flex rounded-2xl bg-ink p-3 text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6v6l4 2" />
+                </svg>
+              </div>
+              <h3 class="mt-5 text-xl font-extrabold text-ink">持续陪伴社群</h3>
+              <p class="mt-3 text-sm leading-7 text-ink/65">进阶训练建议、行为观察答疑和线下见面日持续开放，不让新手家庭独自摸索。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pets" class="px-6 py-20 lg:px-10">
+        <div class="mx-auto max-w-7xl rounded-[2.8rem] bg-ink px-6 py-14 text-white sm:px-10">
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div class="max-w-2xl">
+              <p class="text-sm font-extrabold uppercase tracking-[0.32em] text-butter">Featured Pets</p>
+              <h2 class="mt-4 font-display text-4xl sm:text-5xl">三种不同生活节奏，对应三种完全不同的陪伴气质。</h2>
+            </div>
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-ink transition hover:bg-butter"
+            >
+              让我获得定制推荐
+            </a>
+          </div>
+
+          <div class="mt-12 grid gap-6 lg:grid-cols-3">
+            <article class="overflow-hidden rounded-[2rem] bg-white/10 backdrop-blur">
+              <img
+                src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=1000&q=80"
+                alt="一只金毛犬微笑看向镜头"
+                class="h-72 w-full object-cover"
+              />
+              <div class="space-y-4 p-6">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display text-3xl">Toffee</h3>
+                  <span class="rounded-full border border-white/15 px-3 py-1 text-xs font-bold uppercase tracking-[0.24em] text-white/70">家庭型</span>
+                </div>
+                <p class="text-sm leading-7 text-white/75">精力稳定、亲近孩子、适合有固定休息日、喜欢户外散步和家庭互动的住户。</p>
+                <div class="flex flex-wrap gap-2 text-xs font-bold text-butter">
+                  <span class="rounded-full bg-white/10 px-3 py-2">儿童友好</span>
+                  <span class="rounded-full bg-white/10 px-3 py-2">散步搭子</span>
+                  <span class="rounded-full bg-white/10 px-3 py-2">初养友好</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="overflow-hidden rounded-[2rem] bg-white/10 backdrop-blur">
+              <img
+                src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=1000&q=80"
+                alt="一只白色和橘色相间的猫躺在床上"
+                class="h-72 w-full object-cover"
+              />
+              <div class="space-y-4 p-6">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display text-3xl">Yuki</h3>
+                  <span class="rounded-full border border-white/15 px-3 py-1 text-xs font-bold uppercase tracking-[0.24em] text-white/70">安静型</span>
+                </div>
+                <p class="text-sm leading-7 text-white/75">喜欢陪伴但不过度黏人，适合在家办公、希望被安静注视和偶尔撒娇的空间型家庭。</p>
+                <div class="flex flex-wrap gap-2 text-xs font-bold text-butter">
+                  <span class="rounded-full bg-white/10 px-3 py-2">公寓适配</span>
+                  <span class="rounded-full bg-white/10 px-3 py-2">轻社交</span>
+                  <span class="rounded-full bg-white/10 px-3 py-2">安抚情绪</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="overflow-hidden rounded-[2rem] bg-white/10 backdrop-blur">
+              <img
+                src="https://images.unsplash.com/photo-1545249390-6bdfa286032f?auto=format&fit=crop&w=1000&q=80"
+                alt="一只小型犬坐在地上看向前方"
+                class="h-72 w-full object-cover"
+              />
+              <div class="space-y-4 p-6">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display text-3xl">Bean</h3>
+                  <span class="rounded-full border border-white/15 px-3 py-1 text-xs font-bold uppercase tracking-[0.24em] text-white/70">活力型</span>
+                </div>
+                <p class="text-sm leading-7 text-white/75">爱互动、反应快、适合喜欢训练小游戏和周末短途出行的年轻双人家庭。</p>
+                <div class="flex flex-wrap gap-2 text-xs font-bold text-butter">
+                  <span class="rounded-full bg-white/10 px-3 py-2">高互动</span>
+                  <span class="rounded-full bg-white/10 px-3 py-2">训练潜力</span>
+                  <span class="rounded-full bg-white/10 px-3 py-2">拍照出片</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="stories" class="px-6 py-20 lg:px-10">
+        <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div>
+            <p class="text-sm font-extrabold uppercase tracking-[0.32em] text-coral">Happy Stories</p>
+            <h2 class="mt-4 font-display text-4xl text-ink sm:text-5xl">第一次养宠，不必靠运气。</h2>
+            <p class="mt-5 max-w-lg text-base leading-8 text-ink/70">
+              顾问会根据空间、预算和家庭互动节奏，把冲动式的“喜欢”变成可持续的“适合”，这也是口碑持续增长的原因。
+            </p>
+
+            <div class="mt-8 space-y-4">
+              <div class="rounded-[2rem] border border-ink/10 bg-white p-5 shadow-lg shadow-coral/5">
+                <p class="text-sm font-bold uppercase tracking-[0.28em] text-ink/45">01 咨询画像</p>
+                <p class="mt-3 text-lg font-bold text-ink">15 分钟问卷 + 顾问电话，理解你的空间和相处期待。</p>
+              </div>
+              <div class="rounded-[2rem] border border-ink/10 bg-white p-5 shadow-lg shadow-coral/5">
+                <p class="text-sm font-bold uppercase tracking-[0.28em] text-ink/45">02 推荐清单</p>
+                <p class="mt-3 text-lg font-bold text-ink">收到 3 只最匹配的候选毛孩子与完整健康/性格档案。</p>
+              </div>
+              <div class="rounded-[2rem] border border-ink/10 bg-white p-5 shadow-lg shadow-coral/5">
+                <p class="text-sm font-bold uppercase tracking-[0.28em] text-ink/45">03 到家熟悉</p>
+                <p class="mt-3 text-lg font-bold text-ink">完成接宠后，按日程获取环境适应和互动提醒。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid gap-5">
+            <article class="rounded-[2rem] border border-ink/10 bg-white p-6 shadow-soft">
+              <div class="flex items-center gap-4">
+                <img
+                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=80"
+                  alt="用户头像"
+                  class="h-16 w-16 rounded-2xl object-cover"
+                />
+                <div>
+                  <p class="text-lg font-extrabold text-ink">林小姐，上海徐汇</p>
+                  <p class="text-sm text-ink/55">与 Yuki 相处 4 个月</p>
+                </div>
+              </div>
+              <p class="mt-6 text-lg leading-8 text-ink/75">
+                “最有价值的是顾问没有推最热门的品种，而是先问我们俩的工作节奏。最后推荐的猫咪真的和我们的生活方式非常合拍，几乎没有磨合阵痛。”
+              </p>
+            </article>
+
+            <article class="rounded-[2rem] border border-ink/10 bg-white p-6 shadow-soft">
+              <div class="flex items-center gap-4">
+                <img
+                  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=240&q=80"
+                  alt="用户头像"
+                  class="h-16 w-16 rounded-2xl object-cover"
+                />
+                <div>
+                  <p class="text-lg font-extrabold text-ink">周先生，杭州滨江</p>
+                  <p class="text-sm text-ink/55">与 Toffee 相处 6 个月</p>
+                </div>
+              </div>
+              <p class="mt-6 text-lg leading-8 text-ink/75">
+                “从饮食提醒到到家第一周怎么安排边界感，计划都写得很清楚。以前担心第一次养狗会手忙脚乱，现在反而很享受每天散步的节奏。”
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="px-6 pb-24 pt-12 lg:px-10">
+        <div class="mx-auto max-w-7xl overflow-hidden rounded-[3rem] bg-gradient-to-br from-coral via-[#F39E7C] to-butter p-8 text-ink shadow-soft sm:p-12">
+          <div class="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+            <div>
+              <p class="text-sm font-extrabold uppercase tracking-[0.32em] text-ink/55">Book A Matching Call</p>
+              <h2 class="mt-4 max-w-2xl font-display text-4xl leading-tight sm:text-5xl">
+                准备好迎接你的第一位毛孩子室友了吗？
+              </h2>
+              <p class="mt-5 max-w-xl text-lg leading-8 text-ink/70">
+                留下你的城市、居住空间和日常作息偏好，我们会在 24 小时内安排顾问，给你一份更贴近现实生活的养宠建议。
+              </p>
+              <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+                <a
+                  href="mailto:hello@pawtique.pet"
+                  class="inline-flex items-center justify-center rounded-full bg-ink px-6 py-4 text-base font-bold text-white transition hover:bg-white hover:text-ink"
+                >
+                  hello@pawtique.pet
+                </a>
+                <a
+                  href="#top"
+                  class="inline-flex items-center justify-center rounded-full border border-ink/15 bg-white/40 px-6 py-4 text-base font-bold text-ink transition hover:bg-white"
+                >
+                  回到顶部再看一遍
+                </a>
+              </div>
+            </div>
+
+            <div class="rounded-[2.3rem] bg-white/70 p-6 backdrop-blur">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="rounded-[1.6rem] bg-white p-5">
+                  <p class="text-sm font-bold uppercase tracking-[0.28em] text-ink/45">适合谁</p>
+                  <p class="mt-3 text-lg font-extrabold text-ink">第一次养宠的城市家庭</p>
+                </div>
+                <div class="rounded-[1.6rem] bg-white p-5">
+                  <p class="text-sm font-bold uppercase tracking-[0.28em] text-ink/45">响应速度</p>
+                  <p class="mt-3 text-lg font-extrabold text-ink">24 小时内安排顾问</p>
+                </div>
+                <div class="rounded-[1.6rem] bg-white p-5">
+                  <p class="text-sm font-bold uppercase tracking-[0.28em] text-ink/45">服务方式</p>
+                  <p class="mt-3 text-lg font-extrabold text-ink">线上咨询 + 到家建议</p>
+                </div>
+                <div class="rounded-[1.6rem] bg-white p-5">
+                  <p class="text-sm font-bold uppercase tracking-[0.28em] text-ink/45">核心输出</p>
+                  <p class="mt-3 text-lg font-extrabold text-ink">宠物候选卡片与熟悉计划</p>
+                </div>
+              </div>
+              <div class="mt-5 rounded-[1.8rem] bg-ink p-5 text-white">
+                <p class="text-sm font-bold uppercase tracking-[0.28em] text-white/55">咨询入口</p>
+                <p class="mt-3 text-2xl font-display">预约前准备好你的作息、空间与预算，我们会把建议做得足够具体。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="px-6 pb-10 lg:px-10">
+      <div class="mx-auto flex max-w-7xl flex-col gap-4 border-t border-ink/10 pt-6 text-sm text-ink/50 sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 Pawtique. Designed for warm homes and better companionship.</p>
+        <div class="flex gap-5">
+          <a href="#features" class="transition hover:text-ink">服务亮点</a>
+          <a href="#pets" class="transition hover:text-ink">推荐宠物</a>
+          <a href="#contact" class="transition hover:text-ink">预约咨询</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.getElementById("menu-button");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      menuButton.addEventListener("click", () => {
+        const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isExpanded));
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          menuButton.setAttribute("aria-expanded", "false");
+          mobileMenu.classList.add("hidden");
+        });
+      });
+    </script>
+  </body>
+</html>
